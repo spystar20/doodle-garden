@@ -11,6 +11,7 @@ import cookieParser from 'cookie-parser'
 import adminReservationRoutes from './Routes/admin/reservation.routes.js'
 import cartRoutes from './Routes/user/cart.routes.js'
 import paymentRoutes from './Routes/user/payment.routes.js'
+import orderRoutes from './Routes/user/order.routes.js'
 const app = express()
 app.use(express.json())
 app.use(cookieParser())
@@ -25,6 +26,7 @@ app.use('/admin/menu',adminMenuRoutes)
 app.use('/user/menu',userMenuRoutes)
 app.use('/user/cart',cartRoutes)
 app.use('/user/payment',paymentRoutes)
+app.use('/user/order',orderRoutes)
 mongoose.connect(process.env.MONGO_URI).then(()=>{
 console.log("db connected")
 }).catch((err)=>{

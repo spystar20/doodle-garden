@@ -1,0 +1,11 @@
+import { asyncHandler } from "../../Middleware/asyncHandler.js";
+import orderSchema from "../../Model/orderSchema.js";
+
+export const fetchUserOrders = asyncHandler(async(req,res)=>{
+const userId = req.user.userId
+const existingOrders = await orderSchema.find({userId:userId}).populate('items.productId')
+if(!existingOrders){
+    return res.status(404).json({message:'no orders found'})
+}
+return res.status(200).json({orders:existingOrders})
+})
