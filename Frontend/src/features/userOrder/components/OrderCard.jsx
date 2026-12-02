@@ -1,98 +1,123 @@
+
 import React from 'react'
 import { IoArrowForward } from 'react-icons/io5'
+import { useNavigate } from 'react-router-dom'
 
-const OrderCard = ({orders}) => {
-      const getStatusStyle = (status) => {
+const OrderCard = ({ orders }) => {
+    const navigate = useNavigate()
+
+    const getStatusStyle = (status) => {
         const styles = {
-            placed: 'bg-blue-100 text-blue-700',
-            preparing: 'bg-yellow-100 text-yellow-700',
-            ready: 'bg-purple-100 text-purple-700',
-            delivered: 'bg-green-100 text-green-700',
-            cancelled: 'bg-red-100 text-red-700'
+            placed: 'bg-blue-50 text-blue-700',
+            preparing: 'bg-amber-50 text-amber-700',
+            ready: 'bg-purple-50 text-purple-700',
+            delivered: 'bg-green-50 text-green-700',
+            cancelled: 'bg-red-50 text-red-700'
         }
 
-        return styles[status?.toLowerCase()] || 'bg-gray-100 text-gray-700'
+        return styles[status?.toLowerCase()] || 'bg-gray-100 text-gray-600'
     }
-  return (
-  <div className="flex flex-col gap-6">
-                        {orders?.map((order) => (
-                            <div
-                                key={order._id}
-                                className="bg-white/70 border border-primary/10 rounded-2xl p-5 md:p-7"
-                            >
-                                <div className="flex flex-wrap justify-between gap-4 border-b border-primary/10 pb-5">
-                                    <div>
-                                        <p className="text-sm text-primary/50">
-                                            Order ID
-                                        </p>
-                                        <p className="font-medium">
-                                            #{order._id}
-                                        </p>
-                                        <p className="text-sm text-primary/50 mt-1">
-                                            {new Date(order.createdAt).toLocaleDateString('en-IN')}
-                                        </p>
-                                    </div>
 
-                                    <div className="flex flex-col items-start sm:items-end gap-2">
-                                        <span className={`px-4 py-1 rounded-full text-xs font-semibold capitalize ${getStatusStyle(order.orderStatus)}`}>
-                                            {order.orderStatus}
-                                        </span>
+    return (
+        <div className="grid grid-cols-1 gap-7">
+            {orders?.map((order) => (
+                <article
+                    key={order._id}
+                    className="bg-[#FFFFF8] rounded-2xl overflow-hidden border border-primary/10 shadow-sm hover:shadow-md transition-shadow duration-300"
+                >
+                    {/* Top section */}
+                    <div className="px-6 py-5 md:px-8 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <p className="text-[10px] uppercase tracking-[0.25em] text-primary/45 mb-2">
+                                Your order
+                            </p>
+                            <h3 className="font-heading text-xl tracking-wide">
+                                #{order._id.slice(-8).toUpperCase()}
+                            </h3>
+                            <p className="text-xs text-primary/45 mt-1">
+                                {new Date(order.createdAt).toLocaleDateString('en-IN', {
+                                    day: 'numeric',
+                                    month: 'long',
+                                    year: 'numeric'
+                                })}
+                            </p>
+                        </div>
 
-                                        <span className="text-sm text-primary/60 capitalize">
-                                            {order.paymentType} · {order.paymentStatus || 'Pending'}
-                                        </span>
-                                    </div>
-                                </div>
+                        <div className="text-right">
+                            <span className={`inline-flex px-3 py-1.5 rounded-full text-[10px] uppercase tracking-widest font-semibold ${getStatusStyle(order.orderStatus)}`}>
+                                {order.orderStatus}
+                            </span>
+                            <p className="text-xs text-primary/45 capitalize mt-2">
+                                {order.paymentType} payment · {order.paymentStatus || 'Pending'}
+                            </p>
+                        </div>
+                    </div>
 
-                                <div className="py-5 flex flex-col gap-4">
-                                    {order.items?.map((item, index) => (
-                                        <div
-                                            key={item._id || index}
-                                            className="flex items-center gap-4"
-                                        >
+                    {/* Divider */}
+                    <div className="mx-6 md:mx-8 border-t border-dashed border-primary/15" />
+
+                    {/* Items */}
+                    <div className="px-6 py-6 md:px-8">
+                        <div className="flex flex-col gap-5">
+                            {order.items?.map((item, index) => (
+                                <div
+                                    key={item._id || index}
+                                    className="flex items-center gap-4"
+                                >
+                                    <div className="w-[68px] h-[68px] rounded-xl overflow-hidden bg-primary/5 shrink-0">
+                                        {item.productId?.image ? (
                                             <img
-                                                src={item.productId?.image}
+                                                src={item.productId.image}
                                                 alt={item.title}
-                                                className="w-16 h-16 rounded-xl object-cover bg-primary/5"
+                                                className="w-full h-full object-cover"
                                             />
-
-                                            <div className="flex-1">
-                                                <h3 className="font-medium">
-                                                    {item.title}
-                                                </h3>
-                                                <p className="text-sm text-primary/50">
-                                                    Qty: {item.quantity}
-                                                </p>
+                                        ) : (
+                                            <div className="w-full h-full flex items-center justify-center text-xs text-primary/30">
+                                                Food
                                             </div>
+                                        )}
+                                    </div>
 
-                                            <p className="font-medium">
-                                                ₹{item.price * item.quantity}
-                                            </p>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="border-t border-primary/10 pt-5 flex flex-wrap justify-between items-center gap-4">
-                                    <div>
-                                        <p className="text-sm text-primary/50">
-                                            Total Amount
-                                        </p>
-                                        <p className="text-xl font-semibold">
-                                            ₹{order.amount}
+                                    <div className="flex-1 min-w-0">
+                                        <h4 className="text-sm font-semibold">
+                                            {item.title}
+                                        </h4>
+                                        <p className="text-xs text-primary/45 mt-1">
+                                            {item.quantity} × ₹{item.price}
                                         </p>
                                     </div>
 
-                                    <button
-                                        onClick={() => navigate(`/my-orders/${order._id}`)}
-                                        className="flex items-center gap-2 bg-primary text-brand px-5 py-3 rounded-full text-sm hover:bg-primary/80 transition"
-                                    >
-                                        View Details
-                                        <IoArrowForward />
-                                    </button>
+                                    <p className="text-sm font-medium whitespace-nowrap">
+                                        ₹{item.price * item.quantity}
+                                    </p>
                                 </div>
-                            </div>
-                        ))}
-                    </div>  )
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Bottom section */}
+                    <div className="bg-primary text-brand px-6 py-5 md:px-8 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <p className="text-[10px] uppercase tracking-[0.2em] text-brand/50">
+                                Order Total
+                            </p>
+                            <p className="text-2xl font-heading mt-1">
+                                ₹{order.amount}
+                            </p>
+                        </div>
+
+                        <button
+                            onClick={() => navigate(`/my-orders/${order._id}`)}
+                            className="group flex items-center gap-3 border border-brand/30 rounded-full px-5 py-3 text-xs uppercase tracking-wider hover:bg-brand hover:text-primary transition-all duration-300"
+                        >
+                            View Order
+                            <IoArrowForward className="text-base group-hover:translate-x-1 transition-transform" />
+                        </button>
+                    </div>
+                </article>
+            ))}
+        </div>
+    )
 }
 
 export default OrderCard

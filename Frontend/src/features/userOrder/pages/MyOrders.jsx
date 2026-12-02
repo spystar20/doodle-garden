@@ -6,9 +6,9 @@ import { IoArrowForward } from 'react-icons/io5'
 import { useOrders } from '../hooks/orderHooks'
 import OrderCard from '../components/OrderCard'
 
-const MyOrders = ({  isLoading = false }) => {
+const MyOrders = () => {
     const navigate = useNavigate()
-const {data:orderData}=useOrders()
+const {data:orderData,isLoading}=useOrders()
 console.log(orderData)
 const orders = orderData?.orders
   
