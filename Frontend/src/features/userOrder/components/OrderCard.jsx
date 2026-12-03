@@ -3,15 +3,32 @@ import React from 'react'
 import { IoArrowForward, IoCloseOutline } from 'react-icons/io5'
 import { useNavigate } from 'react-router-dom'
 import { useCancelOrder } from '../hooks/orderHooks'
-
+import Swal from 'sweetAlert2'
 const OrderCard = ({ orders }) => {
     const navigate = useNavigate()
-     const {mutate:cancelOrder}=useCancelOrder()
-     
-     const handleCancellation = (orderId)=>{
-        console.log(orderId)
-cancelOrder(orderId)
-     }
+     const {mutate:cancelOrder,isPending:isCancelling}=useCancelOrder()
+  const handleCancellation = async (orderId) => {
+    const result = await Swal.fire({
+        title: 'Cancel your order?',
+        text: 'Are you sure you want to cancel this order?',
+        icon: 'warning',
+        iconColor: '#b45309',
+        background: '#FFFFF8',
+        color: '#000000',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, cancel it',
+        cancelButtonText: 'Keep my order',
+        confirmButtonColor: '#000000',
+        cancelButtonColor: '#a8a29e',
+        reverseButtons: true,
+        focusCancel: true,
+        buttonsStyling: true,
+    })
+
+    if (result.isConfirmed) {
+        cancelOrder(orderId)
+    }
+}
     const getStatusStyle = (status) => {
         const styles = {
             placed: 'bg-blue-50 text-blue-700',
@@ -113,14 +130,15 @@ cancelOrder(orderId)
 
                         <div className="flex flex-wrap items-center gap-3">
                             {order.orderStatus?.toLowerCase() === 'placed' && (
-                                <button
-                                    type="button"
-                                    onClick={()=>handleCancellation(order._id)}
-                                    className="flex items-center gap-2 border border-cancel/80 text-red-300 rounded-full px-4 py-3 text-xs uppercase tracking-wider hover:bg-cancel hover:text-white hover:border-cancel transition-all duration-300"
-                                >
-                                    <IoCloseOutline className="text-base" />
-                                    Cancel Order
-                                </button>
+                          <button
+    type="button"
+    disabled={isCancelling}
+    onClick={() => handleCancellation(order._id)}
+    className="flex items-center gap-2 border border-cancel/80 text-red-300 rounded-full px-4 py-3 text-xs uppercase tracking-wider hover:bg-cancel hover:text-white hover:border-cancel transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+>
+    <IoCloseOutline className="text-base" />
+    {isCancelling ? 'Cancelling...' : 'Cancel Order'}
+</button>
                             )}
 
                             <button

@@ -11,9 +11,8 @@ return res.status(200).json({orders:existingOrders})
 })
 export const cancelOrder = asyncHandler(async(req,res)=>{
     
-    const orderId = req.params
-    
-    console.log(orderId)
+    const {orderId} = req.params
+
     const existingOrder = await orderSchema.findByIdAndDelete({_id:orderId})
     if(!existingOrder){
  return res.status(404).json({message:"order not found"})

@@ -1,5 +1,4 @@
 import React from 'react'
-import React from 'react'
 import { FaCheck } from 'react-icons/fa'
 
 const SuccessSection = ({orderId}) => {
