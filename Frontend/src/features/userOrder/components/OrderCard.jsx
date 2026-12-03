@@ -1,11 +1,17 @@
 
 import React from 'react'
-import { IoArrowForward } from 'react-icons/io5'
+import { IoArrowForward, IoCloseOutline } from 'react-icons/io5'
 import { useNavigate } from 'react-router-dom'
+import { useCancelOrder } from '../hooks/orderHooks'
 
 const OrderCard = ({ orders }) => {
     const navigate = useNavigate()
-
+     const {mutate:cancelOrder}=useCancelOrder()
+     
+     const handleCancellation = (orderId)=>{
+        console.log(orderId)
+cancelOrder(orderId)
+     }
     const getStatusStyle = (status) => {
         const styles = {
             placed: 'bg-blue-50 text-blue-700',
@@ -53,7 +59,6 @@ const OrderCard = ({ orders }) => {
                         </div>
                     </div>
 
-                    {/* Divider */}
                     <div className="mx-6 md:mx-8 border-t border-dashed border-primary/15" />
 
                     {/* Items */}
@@ -106,13 +111,26 @@ const OrderCard = ({ orders }) => {
                             </p>
                         </div>
 
-                        <button
-                            onClick={() => navigate(`/my-orders/${order._id}`)}
-                            className="group flex items-center gap-3 border border-brand/30 rounded-full px-5 py-3 text-xs uppercase tracking-wider hover:bg-brand hover:text-primary transition-all duration-300"
-                        >
-                            View Order
-                            <IoArrowForward className="text-base group-hover:translate-x-1 transition-transform" />
-                        </button>
+                        <div className="flex flex-wrap items-center gap-3">
+                            {order.orderStatus?.toLowerCase() === 'placed' && (
+                                <button
+                                    type="button"
+                                    onClick={()=>handleCancellation(order._id)}
+                                    className="flex items-center gap-2 border border-cancel/80 text-red-300 rounded-full px-4 py-3 text-xs uppercase tracking-wider hover:bg-cancel hover:text-white hover:border-cancel transition-all duration-300"
+                                >
+                                    <IoCloseOutline className="text-base" />
+                                    Cancel Order
+                                </button>
+                            )}
+
+                            <button
+                                onClick={() => navigate(`/my-orders/${order._id}`)}
+                                className="group flex items-center gap-3 border border-brand/30 rounded-full px-5 py-3 text-xs uppercase tracking-wider hover:bg-brand hover:text-primary transition-all duration-300"
+                            >
+                                View Order
+                                <IoArrowForward className="text-base group-hover:translate-x-1 transition-transform" />
+                            </button>
+                        </div>
                     </div>
                 </article>
             ))}
