@@ -5,16 +5,10 @@ import { useLogin } from './hooks/hook';
 import {Authorized} from '../AuthContext/AuthContext'
 const Login = () => {
   const {mutate:login}=useLogin()
-  const {fetchAuth}=useContext(Authorized)
   const [showPassword, setShowPassword] = useState(false);
  const [ formData,setFormData]=useState({email:'',password:''})
  const handleSubmit = ()=>{
   login(formData,
-    {
-      onSuccess:async()=>{
-        await fetchAuth()
-      }
-    }
   )
  }
    return (

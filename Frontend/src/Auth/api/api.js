@@ -6,3 +6,7 @@ export const login = async({email,password})=>{
     const res = await api.post('/auth/login',{email,password,guestId:guestId})
     return res.data
 }
+export const fetchUser = async()=>{
+    const res = await api.get('/auth/me')
+    return res.data
+}

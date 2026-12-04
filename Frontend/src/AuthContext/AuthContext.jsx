@@ -3,24 +3,17 @@ import { useState } from 'react'
 import {api} from '../../axios/api'
 import { useEffect } from 'react'
 import { createContext } from 'react'
+import { useFetchUser } from '../Auth/hooks/hook'
  export const Authorized = createContext(null)
 
 const AuthContext = ({children}) => {
   const [user ,setUser] = useState(null)
-    const fetchAuth = async()=>{
-        try{
-const res = await api.get('/auth/me')
-setUser(res?.data?.existingUser)
-console.log(res)
-        }catch(Err){
-            console.log(Err)
-        }
-    }
-    useEffect(()=>{
-        fetchAuth()
-    },[])
+  const {data}=useFetchUser()
+useEffect(()=>{
+    setUser(data?.existingUser??null)
+},[data])
   return (
-<Authorized.Provider value={{user,setUser,fetchAuth}} >
+<Authorized.Provider value={{user,setUser}} >
     {children}
 </Authorized.Provider>  )
 }

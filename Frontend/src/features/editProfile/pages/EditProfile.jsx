@@ -1,5 +1,5 @@
 
-import React from 'react'
+import React, { useContext, useState } from 'react'
 import {
     IoPersonOutline,
     IoLocationOutline,
@@ -7,9 +7,24 @@ import {
     IoArrowForwardOutline,
     IoCameraOutline
 } from 'react-icons/io5'
+import { Authorized } from '../../../AuthContext/AuthContext'
+import { api } from '../../../../axios/api'
 
 const EditProfile = () => {
-    
+    const {user}=useContext(Authorized)
+    const [formData,setFormData]=useState({name:user.name,email:user.email,address:user?.address||'',phone:user?.phone||'',password:user.password})
+    const [type,setType]=useState('Personal Information')
+    const handleSubmit = async()=>{
+        try{
+const res = await api.put('/auth/edit/profile',{name:formData.name,email:formData.email,password:formData?.password,address:formData.address,phone:formData.phone,type})
+console.log(res.data)
+
+return res.data
+        }catch(err){
+console.log(err)
+        }
+    }
+console.log(user)
     return (
         <main className="min-h-screen bg-[#FFFFF8] px-5 py-14 md:px-12">
             <div className="max-w-6xl mx-auto">
@@ -45,10 +60,10 @@ const EditProfile = () => {
                                 Hello,
                             </p>
                             <h2 className="font-heading text-3xl uppercase">
-                                Your Name
+                                {user?.name}
                             </h2>
                             <p className="text-white/50 text-xs mt-1 break-all">
-                                your@email.com
+                                {user?.email}
                             </p>
 
                             <div className="h-px bg-white/20 my-7" />
@@ -103,7 +118,9 @@ const EditProfile = () => {
                                     </label>
                                     <input
                                         type="text"
-                                        placeholder="Your full name"
+                                        placeholder={user?.name}
+                                        onChange={(e)=>setFormData((prev)=>({...prev,name:e.target.value}))}
+                                        value={formData.name}
                                         className="w-full bg-transparent border-b border-black/20 py-3 font-body text-sm outline-none focus:border-black transition"
                                     />
                                 </div>
@@ -114,7 +131,7 @@ const EditProfile = () => {
                                     </label>
                                     <input
                                         type="tel"
-                                        placeholder="Your phone number"
+                                        placeholder={user?.phone||"Your phone number"}
                                         className="w-full bg-transparent border-b border-black/20 py-3 font-body text-sm outline-none focus:border-black transition"
                                     />
                                 </div>
@@ -125,13 +142,15 @@ const EditProfile = () => {
                                     </label>
                                     <input
                                         type="email"
-                                        placeholder="Your email address"
+                                        placeholder={user?.email}
+                                           onChange={(e)=>setFormData((prev)=>({...prev,email:e.target.value}))}
+                                        value={formData.email}
                                         className="w-full bg-transparent border-b border-black/20 py-3 font-body text-sm outline-none focus:border-black transition"
                                     />
                                 </div>
                             </div>
 
-                            <button className="mt-8 bg-black text-white px-7 py-3.5 flex items-center gap-8 text-xs uppercase tracking-widest hover:bg-gray-800 transition">
+                            <button onClick={handleSubmit} className="mt-8 bg-black text-white px-7 py-3.5 flex items-center gap-8 text-xs uppercase tracking-widest hover:bg-gray-800 transition">
                                 Save Changes
                                 <IoArrowForwardOutline size={17} />
                             </button>
@@ -164,7 +183,7 @@ const EditProfile = () => {
                                         </span>
                                     </div>
                                     <p className="text-sm text-gray-400 font-body">
-                                        No delivery address added yet.
+                                       {user?.address|| 'No delivery address added yet.'}
                                     </p>
                                 </div>
 
@@ -199,6 +218,8 @@ const EditProfile = () => {
                                         <input
                                             type="password"
                                             placeholder="••••••••"
+                                          
+                                            
                                             className="w-full bg-transparent border-b border-black/20 py-3 font-body text-sm outline-none focus:border-black transition"
                                         />
                                     </div>

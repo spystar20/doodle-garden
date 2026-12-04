@@ -102,20 +102,32 @@ res.cookie('accessToken',newAccessToken,getAccessCookieOptions())
 return res.status(200).json({message:'token sent',existingUser})
 })
 export const editProfile = asyncHandler(async(req,res)=>{
-    const {name,password,email,address}= req.body
-    if(!name||!password||!email){
-        return res.status(400).json({message:'valid input is required'})
-    }
+    const {name,password,email,address,type,phone}= req.body
+    console.log(req.body)
     const userId = req.user.userId
   const existingUser = await userSchema.findById({_id:userId})
   if(!existingUser){
     res.status(404).json({message:"user not found"})
   }
-  existingUser.name=name
-  existingUser.password=password
-  existingUser.email=email
-  if(address){
+  if(type==='Personal Information'){
+    if(!name||!email){
+        return res.status(400).json({message:"valid input is required"})
+    }
+    existingUser.name=name
+      existingUser.email=email
+       if(address){
     existingUser.address = address
+  }
+  if(phone){
+    existingUser.phone=phone
+  }
+  }
+   
+  if(type==='Security'){
+    if(!password){
+        return res.status(400).json({message:'password is required'})
+    }
+    existingUser.password = password
   }
 await existingUser.save()
 return res.status(200).json({message:"profile updated"})
