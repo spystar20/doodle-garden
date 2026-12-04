@@ -9,6 +9,7 @@ import {
 } from 'react-icons/io5'
 
 const EditProfile = () => {
+    
     return (
         <main className="min-h-screen bg-[#FFFFF8] px-5 py-14 md:px-12">
             <div className="max-w-6xl mx-auto">

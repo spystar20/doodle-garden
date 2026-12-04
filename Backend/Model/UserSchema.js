@@ -6,7 +6,11 @@ name:{
     type:String,required:true,unique:true
 },password:{
     type:String,required:true,
-}
+},
+address:{
+    type:String,
+},
+
 })
 
 const restaurantUser= mongoose.model("restaurantUser",userSchema)
