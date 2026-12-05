@@ -102,7 +102,7 @@ res.cookie('accessToken',newAccessToken,getAccessCookieOptions())
 return res.status(200).json({message:'token sent',existingUser})
 })
 export const editProfile = asyncHandler(async(req,res)=>{
-    const {name,password,email,address,type,phone}= req.body
+    const {name,newPassword,currentPassword,email,address,type,phone}= req.body
     console.log(req.body)
     const userId = req.user.userId
   const existingUser = await userSchema.findById({_id:userId})
@@ -122,12 +122,25 @@ export const editProfile = asyncHandler(async(req,res)=>{
     existingUser.phone=phone
   }
   }
+  if(type==='Address'){
+    if(!address){
+        return res.status(400).json({message:'valid input is required'})
+    }
+    existingUser.address= address
+  }
    
   if(type==='Security'){
-    if(!password){
-        return res.status(400).json({message:'password is required'})
+    if(!currentPassword && !newPassword){
+        return res.status(400).json({message:'Both fields are required'})
     }
-    existingUser.password = password
+    
+    const comparePass =await bcrypt.compare(currentPassword,existingUser.password)
+    console.log(comparePass,existingUser.password)
+    if(!comparePass){
+        return res.status(403).json({message:'password not matched '})
+    } 
+    const newHashedPassword =await bcrypt.hash(newPassword,10)
+    existingUser.password= newHashedPassword
   }
 await existingUser.save()
 return res.status(200).json({message:"profile updated"})
