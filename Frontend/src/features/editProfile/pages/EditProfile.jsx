@@ -9,12 +9,12 @@ import {
     IoShieldCheckmarkOutline
 } from 'react-icons/io5'
 import { Authorized } from '../../../AuthContext/AuthContext'
-import { api } from '../../../../axios/api'
 import { toast } from 'sonner'
-
+import { useEditProfile } from '../hooks/profileHook'
+import PageHeader from '../components/PageHeader'
 const EditProfile = () => {
-    const { user, setUser } = useContext(Authorized)
-
+    const { user } = useContext(Authorized)
+const {mutate:EditProfile,isPending}=useEditProfile()
     const [type, setType] = useState('Personal Information')
 
     const [formData, setFormData] = useState({
@@ -44,8 +44,8 @@ const EditProfile = () => {
         setFormData(prev => ({ ...prev, [name]: value }))
     }
 
-    const handleSubmit = async () => {
-        try {
+    const handleSubmit =  () => {
+        
             const payload = {
                 type,
                 name: formData.name,
@@ -66,29 +66,10 @@ const EditProfile = () => {
                 payload.newPassword = formData.password
                 payload.currentPassword = formData.currentPassword
             }
-
-            const res = await api.put('/auth/edit/profile', payload)
-
-            if (type === 'Personal Information') {
-                setUser(prev => ({
-                    ...prev,
-                    name: formData.name,
-                    email: formData.email,
-                    phone: formData.phone
-                }))
-            }
-
-            if (type === 'Address') {
-                setUser(prev => ({
-                    ...prev,
-                    address: formData.address
-                }))
-            }
-
-            toast.success(res.data.message)
-        } catch (err) {
-            toast.error(err.response?.data?.message || 'Something went wrong')
-        }
+           EditProfile(
+            payload
+           )
+       
     }
 
     const sections = [
@@ -106,19 +87,7 @@ const EditProfile = () => {
             <div className="max-w-6xl mx-auto">
 
                 {/* Header */}
-                <div className="mb-12">
-                    <p className="font-accent text-xl text-gray-400 mb-1">
-                        Your personal space
-                    </p>
-                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-black/15 pb-7">
-                        <h1 className="font-heading text-5xl md:text-7xl uppercase tracking-tight">
-                            My Account<span className="text-gray-400">.</span>
-                        </h1>
-                        <p className="font-body text-sm text-gray-500 max-w-xs">
-                            Manage your details and make your experience yours.
-                        </p>
-                    </div>
-                </div>
+              <PageHeader/>
 
                 <div className="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-8 lg:gap-14">
 
@@ -318,13 +287,14 @@ const EditProfile = () => {
 
                             {/* Save Button */}
                             <div className="mt-10 pt-6 border-t border-black/10 flex justify-end">
-                                <button
-                                    onClick={handleSubmit}
-                                    className="bg-black text-white px-7 py-3.5 flex items-center gap-7 text-xs uppercase tracking-widest hover:bg-gray-800 transition"
-                                >
-                                    {type === 'Security' ? 'Update Password' : 'Save Changes'}
-                                    <IoArrowForwardOutline size={17} />
-                                </button>
+                             <button
+    onClick={handleSubmit}
+    disabled={isPending}
+    className="bg-black text-white px-7 py-3.5 flex items-center gap-7 text-xs uppercase tracking-widest hover:bg-gray-800 transition disabled:opacity-50"
+>
+    {isPending ? 'Saving...' : type === 'Security' ? 'Update Password' : 'Save Changes'}
+    <IoArrowForwardOutline size={17} />
+</button>
                             </div>
                         </div>
                     </section>
