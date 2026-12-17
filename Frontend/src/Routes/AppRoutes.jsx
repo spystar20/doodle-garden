@@ -27,6 +27,7 @@ const Checkout = lazy(() => import('../features/checkout/pages/Checkout'))
 const OrderConfirmation = lazy(()=>import('../features/orderConfirmation/pages/OrderConfirmation'))
 const MyOrders = lazy(()=>import('../features/userOrder/pages/MyOrders'))
 const EditProfile = lazy(()=>import('../features/editProfile/pages/EditProfile'))
+const Wishlist = lazy(()=>import('../features/wishlist/pages/Wishlist') )
 const AppRoutes = () => {
       return (
             <Suspense fallback={<Loader />}>
@@ -45,8 +46,10 @@ const AppRoutes = () => {
                               <Route path='/Booking' element={<Booking />} />
                               <Route path='/menu/product/:itemId' element={<FoodDetail />} />
                               <Route path='/cart' element={<Cart />} />
+                              <Route path='/wishlist' element = {<Wishlist/>}/>
                               <Route path='/my-orders' element={<MyOrders/>}/>
                               <Route path='/profile/edit' element={<EditProfile/>}/>
+                              
 
                         </Route>
                         <Route element={<AuthenticationLayout />}>

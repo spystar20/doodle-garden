@@ -123,10 +123,10 @@ const cartCount = cartData?.existingCart?.items?.reduce((total,item)=>total+item
                       <FaCalendarAlt />
                       Reservations
                     </li>
-                    <li className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-primary/5 cursor-pointer transition">
+                    <Link to='/wishlist' className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-primary/5 cursor-pointer transition">
                       <FaHeart />
-                      Favorites
-                    </li>
+                      Wishlist
+                    </Link>
                   </ul>
 
                   <ul className="flex flex-col gap-1 pt-3 text-sm">

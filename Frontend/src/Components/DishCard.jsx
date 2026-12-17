@@ -1,14 +1,16 @@
 
 import { IoStar } from 'react-icons/io5'
 import { ImSpinner8, ImSpoonKnife } from "react-icons/im"
-import { FaCartPlus, FaRegHeart } from 'react-icons/fa6'
 import { Link, useNavigate } from 'react-router-dom'
+import { FaCartPlus, FaRegHeart, FaHeart } from 'react-icons/fa6'
 import { motion } from 'motion/react'
 import React from 'react'
 import { BsFillCartCheckFill } from "react-icons/bs";
 import { useAddToCart } from '../features/cart/hooks/cartHooks'
-const DishCard = ({ image, link, category, price, title, desc, rating, Isveg,isAdded ,productId}) => {
+import { useUpdateWishlist } from '../features/wishlist/hooks/hooks'
+const DishCard = ({ image, link, category, price, title, desc, rating, Isveg,isAdded,isWishlisted ,productId}) => {
 const {mutate:addToCart,isPending} = useAddToCart()
+const {mutate:updateWishlist}=useUpdateWishlist()
 const navigate = useNavigate()
 const handleBuyNow = () => {
     navigate('/checkout', {
@@ -26,8 +28,11 @@ const handleBuyNow = () => {
 }
 const handleCart = () => {
       if (!productId) return
-
     addToCart({ product:productId, quantity:1 })
+}
+const handleWishlist = ()=>{
+  if(!productId) return
+updateWishlist({productId})
 }
   return (
     <div className="flex flex-col group w-[300px] overflow-hidden rounded-xl border bg-brand border-primary backdrop-blur-2xl p-1">
@@ -45,9 +50,29 @@ const handleCart = () => {
         </Link>
 
         <div className="absolute bottom-3 right-3 flex gap-2">
-          <span className="flex items-center gap-2 rounded-full bg-primary/60 p-2 text-lg text-brand backdrop-blur-md">
-            <FaRegHeart />
-          </span>
+
+       <motion.button
+    type="button"
+    onClick={handleWishlist}
+    whileTap={{ scale: 0.75 }}
+    whileHover={{ scale: 1.1 }}
+    transition={{ type: "spring", stiffness: 500, damping: 15 }}
+    aria-label={isWishlisted ? `Remove ${title} from wishlist` : `Add ${title} to wishlist`}
+    className={`flex items-center justify-center rounded-full p-2 text-lg backdrop-blur-md transition-colors duration-300 cursor-pointer ${
+        isWishlisted
+            ? 'bg-red-500 text-white'
+            : 'bg-primary/60 text-brand hover:bg-brand hover:text-red-500'
+    }`}
+>
+    <motion.span
+        key={isWishlisted ? 'wishlisted' : 'not-wishlisted'}
+        initial={{ scale: 0.5 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 400, damping: 12 }}
+    >
+        {isWishlisted ? <FaHeart /> : <FaRegHeart />}
+    </motion.span>
+</motion.button>
 {isAdded?(    <button
         type="button"
         className="flex items-center gap-2 rounded-full bg-primary/60 p-2 text-sm text-brand cursor-default"
