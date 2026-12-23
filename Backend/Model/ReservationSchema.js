@@ -1,5 +1,8 @@
 import mongoose from "mongoose";
 const reservation = new mongoose.Schema({
+    user:{
+type:mongoose.Schema.Types.ObjectId,ref:'restaurantusers',default:null
+    },
     name:{
         type:String,required:true
     },phone:{
