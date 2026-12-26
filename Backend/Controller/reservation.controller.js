@@ -2,20 +2,6 @@ import ReservationSchema from "../Model/ReservationSchema.js"
 import {asyncHandler} from '../Middleware/asyncHandler.js'
 import userSchema from '../Model/UserSchema.js'
 // admin
-export const createReservation = async(req,res)=>{
-    try{
-const {name,phone,guest,date,time,status,note} = req.body
-const user = req.user.userId
-const newReservation = await ReservationSchema.create({
-    user,name,phone,guest,date,time,status,note
-})
-await newReservation.save()
-return res.status(200).json({message:'table reserved successfully '})
-    }catch(err){
-        console.log(err)
-
-    }
-}
 export const getReservation = async(req,res)=>{
     try{
         const reservation = await ReservationSchema.find()
@@ -53,12 +39,53 @@ if(!existingUser){
         message:'user not found'
     })
 }
-console.log(existingUser)
 const reservation = await ReservationSchema.find({user:existingUser._id})
-console.log(reservation)
+
 if(!reservation){
     return res.status(200).json({message:'no reservation yet',reservation:[]})
 }
 return res.status(200).json({message:'reservation fetched',reservation:reservation})
 
 })
+export const createReservation =asyncHandler( async(req,res)=>{
+
+const {name,phone,guest,date,time,note} = req.body
+if(!name|| !phone|| !guest || !date|| !time ){
+    return res.status(400).json({message:"all fields are required"})
+}
+const reservationDate = new Date(date)
+if(isNaN(reservationDate.getTime())){
+      return res.status(400).json({
+            message: "Please provide a valid date"
+        })
+}
+if(isNaN(new Date(time).getTime())){
+     return res.status(400).json({
+            message: "Please provide a valid time"
+        })
+}
+const today = new Date()
+const todayIST = new Intl.DateTimeFormat('en-CA',{
+    hour:'2-digit',minute:'2-digit',hour12:true,timeZone:"Asia/Kolkata"
+}).format(today)
+const selectedDateIST = new Intl.DateTimeFormat('en-CA',{
+     hour:'2-digit',minute:'2-digit',hour12:true,timeZone:"Asia/Kolkata"
+})
+if(selectedDateIST < todayIST){
+  return res.status(400).json({
+        message: 'You cannot reserve a table for a past date.'
+    })
+}
+if(selectedDateIST===todayIST){
+    
+}
+const formatedTime = new Date(time).toLocaleTimeString('en-IN',{
+    hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'
+})
+const user = req.user.userId
+const newReservation = await ReservationSchema.create({
+    user,name,phone,guest,date:reservationDate,time:formatedTime,note
+})
+
+return res.status(201).json({message:'table reserved successfully',  reservation: newReservation})
+ }  )

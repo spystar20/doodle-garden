@@ -120,7 +120,7 @@ const cartCount = cartData?.existingCart?.items?.reduce((total,item)=>total+item
                       </Link>
                     </li>
 
-                    <li className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-primary/5 cursor-pointer transition">
+                    <li >
                     <Link to="/my-reservation" className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-primary/5 cursor-pointer transition" >
                       <FaCalendarAlt />
                       Reservations
