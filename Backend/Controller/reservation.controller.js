@@ -66,18 +66,34 @@ if(isNaN(new Date(time).getTime())){
 }
 const today = new Date()
 const todayIST = new Intl.DateTimeFormat('en-CA',{
-    hour:'2-digit',minute:'2-digit',hour12:true,timeZone:"Asia/Kolkata"
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        timeZone: 'Asia/Kolkata'
 }).format(today)
 const selectedDateIST = new Intl.DateTimeFormat('en-CA',{
-     hour:'2-digit',minute:'2-digit',hour12:true,timeZone:"Asia/Kolkata"
-})
+         year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        timeZone: 'Asia/Kolkata'
+}).format(
+    reservationDate
+)
 if(selectedDateIST < todayIST){
   return res.status(400).json({
         message: 'You cannot reserve a table for a past date.'
     })
 }
 if(selectedDateIST===todayIST){
-    
+    const now = new Date()
+    const getSelectedMinutes = selectedDateIST.getHours() * 60 + selectedDateIST.getMinutes()
+    const currentIST = new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}))
+    const getCurrentMinutes = currentIST.getHours() * 60 + currentIST.getMinutes()
+    if(getSelectedMinutes <=getCurrentMinutes){
+          return res.status(400).json({
+        message: 'Please select a future reservation time.'
+    })
+    }
 }
 const formatedTime = new Date(time).toLocaleTimeString('en-IN',{
     hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'
