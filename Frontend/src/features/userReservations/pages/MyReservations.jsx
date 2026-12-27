@@ -129,9 +129,7 @@ const MyReservations = () => {
             <span className="text-xs">Time</span>
           </div>
           <p className="text-sm font-medium text-[#FFFFF0]">
-            {new Intl.DateTimeFormat('en-IN',{
-              timeStyle:'short'
-            }).format(new Date(reservation.time))}
+            {reservation.time}
           </p>
         </div>
 

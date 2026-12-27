@@ -9,7 +9,6 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { FaCalendar } from "react-icons/fa";
 import { FaClock } from "react-icons/fa";
-import Footer from '../Components/Footer';
 import { toast } from 'sonner';
 import { useCreateReservation } from '../hook/hook';
 
@@ -189,6 +188,7 @@ setFormData({name:'',phone:'',guest:'',date:'',time:'',note:''})
 
               <DatePicker
                 selected={formData.date}
+                minDate={new Date()}
                 onChange={(date) =>
                   setFormData((prev) => ({
                     ...prev,
