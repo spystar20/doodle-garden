@@ -54,16 +54,18 @@ if(!name|| !phone|| !guest || !date|| !time ){
     return res.status(400).json({message:"all fields are required"})
 }
 const reservationDate = new Date(date)
+const reservationTime = new Date(time)
 if(isNaN(reservationDate.getTime())){
       return res.status(400).json({
             message: "Please provide a valid date"
         })
 }
-if(isNaN(new Date(time).getTime())){
+if(isNaN(reservationTime.getTime())){
      return res.status(400).json({
             message: "Please provide a valid time"
         })
 }
+
 const today = new Date()
 const todayIST = new Intl.DateTimeFormat('en-CA',{
         year: 'numeric',
@@ -84,18 +86,10 @@ if(selectedDateIST < todayIST){
         message: 'You cannot reserve a table for a past date.'
     })
 }
-if(selectedDateIST===todayIST){
-    const now = new Date()
-    const getSelectedMinutes = selectedDateIST.getHours() * 60 + selectedDateIST.getMinutes()
-    const currentIST = new Date(now.toLocaleString('en-US',{timeZone:'Asia/Kolkata'}))
-    const getCurrentMinutes = currentIST.getHours() * 60 + currentIST.getMinutes()
-    if(getSelectedMinutes <=getCurrentMinutes){
-          return res.status(400).json({
-        message: 'Please select a future reservation time.'
-    })
-    }
+if(selectedDateIST===todayIST && reservationTime <= new Date()){
+  return res.status(400).json({message:'Please select a future reservation time.'})
 }
-const formatedTime = new Date(time).toLocaleTimeString('en-IN',{
+const formatedTime = reservationTime.toLocaleTimeString('en-IN',{
     hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'
 })
 const user = req.user.userId
