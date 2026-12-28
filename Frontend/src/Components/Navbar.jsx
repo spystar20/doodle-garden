@@ -146,7 +146,7 @@ const cartCount = cartData?.existingCart?.items?.reduce((total,item)=>total+item
               )}
 
               <Link
-                to="/Booking"
+                to="/reservation"
                 className="rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-brand shadow-md hover:bg-primary/85 hover:-translate-y-0.5 transition-all duration-200"
               >
                 Book a Table

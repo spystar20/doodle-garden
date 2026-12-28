@@ -8,7 +8,6 @@ const Menu = lazy(() => import('../features/menu/pages/Menu'))
 const Venu = lazy(() => import('../Pages/Venu'))
 const Contact = lazy(() => import('../Pages/Contact'))
 const About = lazy(() => import('../Pages/About'))
-const Booking = lazy(() => import('../Pages/Booking'))
 const Dashboard = lazy(() => import('../Layout/DashboardLayout'))
 const Dashboardadmin = lazy(() => import('../admin/features/dashboard/pages/Dashboard'))
 const ManageMenu = lazy(() => import('../admin/features/manageProduct/pages/ManageMenu'))
@@ -29,6 +28,7 @@ const MyOrders = lazy(()=>import('../features/userOrder/pages/MyOrders'))
 const EditProfile = lazy(()=>import('../features/editProfile/pages/EditProfile'))
 const Wishlist = lazy(()=>import('../features/wishlist/pages/Wishlist') )
 const MyReservations = lazy (()=>import('../features/userReservations/pages/MyReservations'))
+const Reservation = lazy(()=>import('../features/reservation/pages/reservation'))
 const AppRoutes = () => {
       return (
             <Suspense fallback={<Loader />}>
@@ -44,7 +44,7 @@ const AppRoutes = () => {
                               <Route path='/Venue' element={<Venu />} />
                               <Route path='/Contact' element={<Contact />} />
                               <Route path='/About' element={<About />} />
-                              <Route path='/Booking' element={<Booking />} />
+                              <Route path='/reservation' element={<Reservation />} />
                               <Route path='/menu/product/:itemId' element={<FoodDetail />} />
                               <Route path='/cart' element={<Cart />} />
                               <Route path='/wishlist' element = {<Wishlist/>}/>

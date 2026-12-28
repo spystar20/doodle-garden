@@ -81,7 +81,7 @@ const isToday = pickupDate && pickupDate.toDateString()===new Date().toDateStrin
                             minDate={new Date()}
                             dateFormat="dd/MM/yyyy"
                             placeholderText="Pick a pickup date"
-                            className="w-full text-brand placeholder:text-primary/60 font-body outline-none bg-transparent"
+                            className="w-full text-black placeholder:text-primary/60 font-body outline-none bg-transparent"
                             calendarClassName="!bg-primary !text-brand !rounded-xl"
                         />
                        <button

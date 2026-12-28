@@ -1,23 +1,34 @@
-import axios from 'axios';
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import 'react-toastify/dist/ReactToastify.css';
 import { useState } from 'react';
-import { Parallax } from 'react-parallax'
 import { MdArrowDropDown } from "react-icons/md";
-import { api } from '../../axios/api'
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { FaCalendar } from "react-icons/fa";
 import { FaClock } from "react-icons/fa";
 import { toast } from 'sonner';
 import { useCreateReservation } from '../hook/hook';
+import HeroSection from '../components/HeroSection';
+import Heading from '../components/Heading';
 
 const reservation = () => {
-  const [showGuestOpt, setSowGuestOpt] = useState(false);
+  const [showGuestOpt, setShowGuestOpt] = useState(false);
+  const guestRef = useRef(null)
   const {mutate:createReservation}=useCreateReservation()
   const handleGuest = () => {
-    setSowGuestOpt(!showGuestOpt)
+    setShowGuestOpt(!showGuestOpt)
   }
+  useEffect(()=>{
+const handleClickOutside = (e)=>{
+  if(guestRef.current && !guestRef.current.contains(e.target)){
+    setShowGuestOpt(false)
+  }}
+  document.addEventListener('mousedown',handleClickOutside)
+  return () => {
+        document.removeEventListener('mousedown', handleClickOutside)
+    }
+
+  },[])
 const [formData,setFormData] =useState({name:'',phone:'',guest:'',date:'',time:'',note:''})
 
 const handleSubmit = ()=>{
@@ -25,7 +36,7 @@ const handleSubmit = ()=>{
 createReservation({formData},{
     onSuccess:()=>{
         toast.success(  "Your reservation request has been submitted successfully. We'll confirm it shortly.")
-setSowGuestOpt(false)
+setShowGuestOpt(false)
 setFormData({name:'',phone:'',guest:'',date:'',time:'',note:''})
     }
 })
@@ -37,48 +48,13 @@ setFormData({name:'',phone:'',guest:'',date:'',time:'',note:''})
    <div className="bg-brand w-full text-primary">
 
   {/* HERO */}
-  <Parallax
-    className="w-full min-h-[60vh] md:h-[46vh] lg:min-h-screen"
-    bgImageSizes="cover"
-    bgImage="https://i.pinimg.com/736x/2b/a9/dc/2ba9dcc8de042bbac2657c6777661cb7.jpg"
-    strength={300}
-  >
-    <div className="absolute inset-0 bg-primary/30 min-h-screen"></div>
-
-    <div className="text-center w-full flex justify-center items-center flex-col text-secondary h-[68vh] md:h-[46vh] lg:h-[85vh] lg:py-20 px-5">
-
-      <h2 className="md:text-7xl capitalize text-4xl font-semibold font-brand">
-        reserve a table
-      </h2>
-
-      <p className="font-body px-5 md:max-w-8/12 mt-3 text-center text-xs md:px-32 md:text-lg font-semibold">
-        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Debitis nihil
-        sed, corrupti laudantium nesciunt minus nobis vero voluptatibus.
-      </p>
-
-    </div>
-  </Parallax>
-
+ <HeroSection/>
 
   {/* RESERVATION SECTION */}
   <div className="md:py-14 py-6">
 
     {/* HEADING */}
-    <div className="flex flex-col gap-3 justify-center py-6 items-center md:py-10 px-5">
-
-      <h2 className="md:text-5xl text-3xl font-semibold font-heading capitalize text-center">
-        online reservation
-      </h2>
-
-      <p className="text-sm text-center font-medium font-body capitalize text-primary/70">
-        booking request{" "}
-        <span className="text-primary font-semibold">
-          +91 234 567 890
-        </span>{" "}
-        or fill out the form
-      </p>
-
-    </div>
+    <Heading/>
 
 
     {/* FORM WRAPPER */}
@@ -127,6 +103,7 @@ setFormData({name:'',phone:'',guest:'',date:'',time:'',note:''})
 
             {/* GUEST SELECT */}
             <div
+            ref={guestRef}
               onClick={handleGuest}
               className="relative w-full flex justify-between items-center border-b-[0.1rem] border-primary/50 pb-2 text-primary capitalize font-body outline-none cursor-pointer"
             >
@@ -197,42 +174,8 @@ setFormData({name:'',phone:'',guest:'',date:'',time:'',note:''})
                 }
                 placeholderText="Pick a date"
                 className="w-full text-primary capitalize placeholder:text-primary/60 placeholder:font-body text-base font-body outline-none bg-transparent"
-                calendarClassName="!bg-primary !text-brand !rounded-xl !shadow-lg !border !border-brand/20 font-body"
-                dayClassName={(d) =>
-                  "hover:!bg-brand !text-brand hover:!text-primary rounded-md transition"
-                }
-                renderCustomHeader={({
-                  date,
-                  decreaseMonth,
-                  increaseMonth,
-                }) => (
-                  <div className="flex justify-between items-center px-4 py-2 bg-brand rounded-t-lg border-b border-primary/20">
-
-                    <button
-                      type="button"
-                      onClick={decreaseMonth}
-                      className="text-primary hover:scale-110 transition"
-                    >
-                      ◀
-                    </button>
-
-                    <span className="text-lg font-bold text-primary font-body">
-                      {date.toLocaleString("default", {
-                        month: "long",
-                      })}{" "}
-                      {date.getFullYear()}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={increaseMonth}
-                      className="text-primary hover:scale-110 transition"
-                    >
-                      ▶
-                    </button>
-
-                  </div>
-                )}
+                calendarClassName="!bg-primary !text-brand !rounded-xl"
+              
               />
 
               <span className="text-primary">
