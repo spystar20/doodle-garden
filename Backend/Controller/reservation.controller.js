@@ -2,14 +2,19 @@ import ReservationSchema from "../Model/ReservationSchema.js"
 import {asyncHandler} from '../Middleware/asyncHandler.js'
 import userSchema from '../Model/UserSchema.js'
 // admin
-export const getReservation = async(req,res)=>{
-    try{
+export const getReservation = asyncHandler( async(req,res)=>{
+    const { search,status }=req.query
+    const filter = {}
+    if(status){
+        filter.status=status
+    }
+    // if(search){
+        
+    // }
         const reservation = await ReservationSchema.find()
         return res.status(200).json({message:'reservation sent',reservation})
-    }catch(err){
-        console.log(err)
-    }
-}
+   
+})
 export const ReservationStatus = async(req,res)=>{
     try{
         const {reservationId} = req.params
