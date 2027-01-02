@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { api } from "../../../axios/api"
-import { fetchMenu } from "../api/adminApi";
+import { fetchMenu, fetchReservation } from "../api/adminApi";
 
 export const useMenu = () => useQuery({
   queryKey: ['menu'],
@@ -64,5 +64,11 @@ await Promise.all([
         })
 ])
 }     
+    })
+}
+export const useReservationData = (filter)=>{
+    return useQuery({
+        queryKey:['reservation-admin',filter],
+        queryFn:()=>fetchReservation(filter)
     })
 }

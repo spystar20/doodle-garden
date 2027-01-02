@@ -3,15 +3,30 @@ import {asyncHandler} from '../Middleware/asyncHandler.js'
 import userSchema from '../Model/UserSchema.js'
 // admin
 export const getReservation = asyncHandler( async(req,res)=>{
-    const { search,status }=req.query
+    const { search,status,startDate,endDate }=req.query
     const filter = {}
-    if(status){
+    if(status&& status !== 'all'){
         filter.status=status
     }
-    // if(search){
-        
-    // }
-        const reservation = await ReservationSchema.find()
+    if(search){
+        // $or adds condition so that if user types alphabet it would search in name and in digit it would search in number
+        filter.$or=[
+            {name:{$regex:search,$options:'i'}},
+            {phone:{$regex:search,$options:'i'}}
+        ]
+    }
+    if(endDate||startDate){
+if(startDate){
+    const startDate = new Date(startDate)
+    filter.date.$gte=startDate
+}
+if(endDate){
+    const nextDate = new Date(endDate)
+    nextDate.setDate(nextDate.getDate()+1)
+    filter.date.$lt=nextDate
+}
+    }
+        const reservation = await ReservationSchema.find(filter).sort({date:1,time:1})
         return res.status(200).json({message:'reservation sent',reservation})
    
 })

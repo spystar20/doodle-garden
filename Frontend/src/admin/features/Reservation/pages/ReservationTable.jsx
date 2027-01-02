@@ -15,50 +15,35 @@ import {
 } from '@mui/material';
 import { api } from '../../../../../axios/api';
 import PageHeader from '../../../components/PageHeader';
+import { useReservationData } from '../../../hooks/adminHooks';
 
 const ReservationTable = () => {
 
-  const [data, setData] = useState([])
+  
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
 
-  const filteredData = data.filter((reservation) => {
-    const matchesStatus =
-      statusFilter === 'all' || reservation.status === statusFilter
-
-    const matchesSearch =
-      reservation.name?.toLowerCase().includes(search.toLowerCase()) ||
-      reservation.phone?.includes(search)
-
-    return matchesStatus && matchesSearch
-  })
-
+const params = {}
+if(search){
+  params.search=search
+}
+if(statusFilter){
+  params.status= statusFilter
+}
+const {data}=useReservationData(params)
+const filteredData = data?.reservation || []
 
   const handleStatus = async (reservationId, status) => {
     try {
       await api.put(`/admin/reservation/${reservationId}/status`, { status })
       toast.success('Reservation status updated')
       setStatusOpt(null)
-      fetchData()
     } catch (err) {
       toast.error('Unable to update reservation status')
       console.log(err)
     }
   }
-
-  const fetchData = async () => {
-    try {
-      const res = await api.get('/admin/reservation/')
-      setData(res?.data?.reservation || [])
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    fetchData()
-  }, [])
-
+  
   const getStatusStyle = (status) => {
     switch (status) {
       case 'confirmed':

@@ -29,6 +29,7 @@ app.use('/user/cart',cartRoutes)
 app.use('/user/payment',paymentRoutes)
 app.use('/user/order',orderRoutes)
 app.use('/wishlist',wishlistRoutes)
+
 mongoose.connect(process.env.MONGO_URI).then(()=>{
 console.log("db connected")
 }).catch((err)=>{
